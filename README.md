@@ -12,7 +12,7 @@ In high-stakes industrial R&D (e.g., Submarine Cable Manufacturing), reviewing t
 
 This microservice solves that problem by:
 1.  **Ingesting** raw technical descriptions via an **OData V4 API**.
-2.  **Processing** the text using a Large Language Model (**Llama 3.3**).
+2.  **Processing** the text using a Large Language Model (**GPT**).
 3.  **Enriching** the data with a calculated Risk Score, Category, and Technical Suggestions.
 4.  **Persisting** structured insights into a SQL database for further analysis.
 
@@ -21,7 +21,7 @@ This microservice solves that problem by:
 * **Framework:** SAP Cloud Application Programming Model (Node.js)
 * **API Standard:** OData V4 & REST
 * **Database:** SQLite (Dev) / HANA (Ready for Prod)
-* **AI Integration:** OpenAI SDK connecting to Groq (Llama-3.3-70b-versatile)
+* **AI Integration:** OpenAI SDK connecting to Groq (openai/gpt-oss-120b)
 * **Architecture:** Hexagonal-inspired (Service Layer separation)
 
 ## 🚀 Key Features
