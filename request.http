@@ -1,0 +1,24 @@
+### 1. Crear una Especificación Técnica (El Ingeniero escribe esto)
+# @name createSpec
+POST http://localhost:4004/odata/v4/rnd/Specifications
+Content-Type: application/json
+
+{
+    "projectCode": "PRY-MILAN-001",
+    "material": "XLPE Submarine High Voltage",
+    "description": "Design required for a 500kV HVDC submarine cable. Depth: 2000m. Conductor: Copper. Insulation: XLPE 28mm. Armoring: Double wire armor for rocky seabed protection. Max temp: 90C."
+}
+
+### 2. Guardar el ID (Automático si usas VS Code REST Client)
+@id = {{createSpec.response.body.ID}}
+
+### 3. ¡INVOCAR A LA IA! (Aquí ocurre la magia)
+POST http://localhost:4004/odata/v4/rnd/generateInsight
+Content-Type: application/json
+
+{
+    "specID": "{{id}}"
+}
+
+### 4. Ver el Resultado (Debería tener el análisis de la IA guardado)
+GET http://localhost:4004/odata/v4/rnd/Specifications({{id}})
